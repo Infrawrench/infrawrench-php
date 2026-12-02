@@ -1,0 +1,74 @@
+<?php
+
+/*
+ * infrawrench/sdk v1.137.0 | MIT | Copyright (c) 2026 Infrawrench Services, Inc.
+ * https://github.com/Infrawrench/Infrawrench
+ *
+ * Generated from the Infrawrench API OpenAPI 3.1 spec (API version 1.137.0).
+ *
+ * DO NOT EDIT. Regenerate with:
+ *   pnpm --filter @infrawrench/web generate:sdk
+ *
+ * Internal routes are absent by construction: the generator consumes the same
+ * published spec that /openapi.json serves, which drops every operation
+ * marked x-internal.
+ */
+
+declare(strict_types=1);
+
+namespace Infrawrench\Sdk\Model;
+
+use Infrawrench\Sdk\Internal\Coerce;
+
+final class OpenSourceCriteria implements \JsonSerializable
+{
+    /**
+     * @param int $minStars Stars the qualifying repository needs.
+     * @param int $minContributors Contributors it needs, anonymous included.
+     * @param int $activeWithinDays It must have been pushed to within this many days.
+     * @param int $graceDays How long a plan carries on after its project stops qualifying.
+     */
+    public function __construct(
+        public readonly int $minStars,
+        public readonly int $minContributors,
+        public readonly int $activeWithinDays,
+        public readonly int $graceDays,
+    ) {
+    }
+
+    /**
+     * Build one from a decoded JSON object.
+     *
+     * @param array<string, mixed> $data
+     */
+    public static function fromArray(array $data): self
+    {
+        return new self(
+            minStars: Coerce::toInt($data['minStars'] ?? null),
+            minContributors: Coerce::toInt($data['minContributors'] ?? null),
+            activeWithinDays: Coerce::toInt($data['activeWithinDays'] ?? null),
+            graceDays: Coerce::toInt($data['graceDays'] ?? null),
+        );
+    }
+
+    /**
+     * The wire representation, ready for `json_encode`.
+     *
+     * @return array<string, mixed>
+     */
+    public function toArray(): array
+    {
+        return [
+            'minStars' => $this->minStars,
+            'minContributors' => $this->minContributors,
+            'activeWithinDays' => $this->activeWithinDays,
+            'graceDays' => $this->graceDays,
+        ];
+    }
+
+    /** @return array<string, mixed> */
+    public function jsonSerialize(): mixed
+    {
+        return $this->toArray();
+    }
+}
