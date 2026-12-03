@@ -1,10 +1,10 @@
 <?php
 
 /*
- * infrawrench/sdk v1.137.0 | MIT | Copyright (c) 2026 Infrawrench Services, Inc.
+ * infrawrench/sdk v1.138.0 | MIT | Copyright (c) 2026 Infrawrench Services, Inc.
  * https://github.com/Infrawrench/Infrawrench
  *
- * Generated from the Infrawrench API OpenAPI 3.1 spec (API version 1.137.0).
+ * Generated from the Infrawrench API OpenAPI 3.1 spec (API version 1.138.0).
  *
  * DO NOT EDIT. Regenerate with:
  *   pnpm --filter @infrawrench/web generate:sdk
@@ -37,6 +37,7 @@ final class PrCheckReport implements \JsonSerializable
         public readonly array $blast,
         public readonly array $notes,
         public readonly bool $truncated,
+        public readonly ?PrCheckCryptoSection $crypto = null,
     ) {
     }
 
@@ -55,6 +56,7 @@ final class PrCheckReport implements \JsonSerializable
             blast: Coerce::toArray($data['blast'] ?? null),
             notes: Coerce::mapList($data['notes'] ?? null, static fn (mixed $item): string => Coerce::toString($item)),
             truncated: Coerce::toBool($data['truncated'] ?? null),
+            crypto: Coerce::nullable($data['crypto'] ?? null, static fn (mixed $value): PrCheckCryptoSection => PrCheckCryptoSection::fromArray(Coerce::toArray($value))),
         );
     }
 
@@ -65,7 +67,7 @@ final class PrCheckReport implements \JsonSerializable
      */
     public function toArray(): array
     {
-        return [
+        $payload = [
             'generatedAt' => $this->generatedAt,
             'files' => $this->files,
             'changes' => array_map(static fn (PrCheckChange $item): array => $item->toArray(), $this->changes),
@@ -74,6 +76,11 @@ final class PrCheckReport implements \JsonSerializable
             'notes' => $this->notes,
             'truncated' => $this->truncated,
         ];
+        if ($this->crypto !== null) {
+            $payload['crypto'] = $this->crypto->toArray();
+        }
+
+        return $payload;
     }
 
     /** @return array<string, mixed> */

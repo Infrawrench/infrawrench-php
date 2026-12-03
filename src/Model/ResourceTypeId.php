@@ -1,10 +1,10 @@
 <?php
 
 /*
- * infrawrench/sdk v1.137.0 | MIT | Copyright (c) 2026 Infrawrench Services, Inc.
+ * infrawrench/sdk v1.138.0 | MIT | Copyright (c) 2026 Infrawrench Services, Inc.
  * https://github.com/Infrawrench/Infrawrench
  *
- * Generated from the Infrawrench API OpenAPI 3.1 spec (API version 1.137.0).
+ * Generated from the Infrawrench API OpenAPI 3.1 spec (API version 1.138.0).
  *
  * DO NOT EDIT. Regenerate with:
  *   pnpm --filter @infrawrench/web generate:sdk
@@ -83,6 +83,7 @@ final class ResourceTypeId
     public const ANTI_AFFINITY_GROUP = 'anti-affinity-group';
     public const API = 'api';
     public const API_GATEWAY = 'api-gateway';
+    public const API_GATEWAY_DOMAIN = 'api-gateway-domain';
     public const API_KEY = 'api-key';
     public const API_TOKEN = 'api-token';
     public const APM_APPLICATION = 'apm-application';
@@ -129,8 +130,12 @@ final class ResourceTypeId
     public const AZURE_DNS_ZONE = 'azure-dns-zone';
     public const AZURE_EVENT_HUB = 'azure-event-hub';
     public const AZURE_FIREWALL = 'azure-firewall';
+    public const AZURE_FRONT_DOOR = 'azure-front-door';
+    public const AZURE_FRONT_DOOR_DOMAIN = 'azure-front-door-domain';
+    public const AZURE_FRONT_DOOR_ENDPOINT = 'azure-front-door-endpoint';
     public const AZURE_FUNCTION_APP = 'azure-function-app';
     public const AZURE_KEY_VAULT = 'azure-key-vault';
+    public const AZURE_KEY_VAULT_KEY = 'azure-key-vault-key';
     public const AZURE_LOAD_BALANCER = 'azure-load-balancer';
     public const AZURE_LOG_ANALYTICS = 'azure-log-analytics';
     public const AZURE_MANAGED_IDENTITY = 'azure-managed-identity';
@@ -192,6 +197,7 @@ final class ResourceTypeId
     public const BUILD = 'build';
     public const BURN_ALERT = 'burn-alert';
     public const BYOK_CREDENTIAL = 'byok-credential';
+    public const CA_POOL = 'ca-pool';
     public const CACHE_RULE = 'cache-rule';
     public const CACHED_CONTENT = 'cached-content';
     public const CAPELLA_ALLOWED_CIDR = 'capella-allowed-cidr';
@@ -216,6 +222,7 @@ final class ResourceTypeId
     public const CEREBRAS_MODEL_VERSION = 'cerebras-model-version';
     public const CERTIFICATE = 'certificate';
     public const CERTIFICATE_AUTHORITY = 'certificate-authority';
+    public const CERTIFICATE_MANAGER_CERTIFICATE = 'certificate-manager-certificate';
     public const CH_API_KEY = 'ch-api-key';
     public const CH_BACKUP = 'ch-backup';
     public const CH_CLICKPIPE = 'ch-clickpipe';
@@ -435,6 +442,7 @@ final class ResourceTypeId
     public const DYNO = 'dyno';
     public const EBS_VOLUME = 'ebs-volume';
     public const EC2_INSTANCE = 'ec2-instance';
+    public const EC2_KEY_PAIR = 'ec2-key-pair';
     public const ECR_REPOSITORY = 'ecr-repository';
     public const ECS_INSTANCE = 'ecs-instance';
     public const ECS_SERVICE = 'ecs-service';
@@ -540,6 +548,7 @@ final class ResourceTypeId
     public const HYBRID_ENVIRONMENT = 'hybrid-environment';
     public const HYPERDRIVE = 'hyperdrive';
     public const IAM_ROLE = 'iam-role';
+    public const IAM_SERVER_CERTIFICATE = 'iam-server-certificate';
     public const IAM_USER = 'iam-user';
     public const IMAGE = 'image';
     public const INCIDENT = 'incident';
@@ -599,6 +608,7 @@ final class ResourceTypeId
     public const JFROG_XRAY_WATCH = 'jfrog-xray-watch';
     public const JOB = 'job';
     public const JWT_TEMPLATE = 'jwt-template';
+    public const K8S_CERTIFICATE = 'k8s-certificate';
     public const K8S_CLUSTER = 'k8s-cluster';
     public const K8S_CONFIGMAP = 'k8s-configmap';
     public const K8S_CRONJOB = 'k8s-cronjob';
@@ -666,6 +676,7 @@ final class ResourceTypeId
     public const MARKER_SETTING = 'marker-setting';
     public const MEDIA_ASSET = 'media-asset';
     public const MEMBER = 'member';
+    public const MEMBER_SSH_KEY = 'member-ssh-key';
     public const MEMCACHED_INSTANCE = 'memcached-instance';
     public const MEMORYSTORE_MEMCACHED = 'memorystore-memcached';
     public const MEMORYSTORE_REDIS = 'memorystore-redis';
@@ -1071,6 +1082,7 @@ final class ResourceTypeId
     public const SSH_KEY = 'ssh-key';
     public const SSH_TARGET = 'ssh-target';
     public const SSL_CERTIFICATE = 'ssl-certificate';
+    public const SSL_POLICY = 'ssl-policy';
     public const SSM_PARAMETER = 'ssm-parameter';
     public const STACK = 'stack';
     public const STACK_OUTPUT = 'stack-output';
@@ -1140,6 +1152,7 @@ final class ResourceTypeId
     public const TRAINING_PROJECT = 'training-project';
     public const TRANSCRIPT = 'transcript';
     public const TRANSCRIPTION = 'transcription';
+    public const TRANSFER_SERVER = 'transfer-server';
     public const TRANSFORMATION = 'transformation';
     public const TRIGGER = 'trigger';
     public const TRUSTED_ORIGIN = 'trusted-origin';
@@ -1193,6 +1206,7 @@ final class ResourceTypeId
     public const VAULT_PKI_ROLE = 'vault-pki-role';
     public const VAULT_POLICY = 'vault-policy';
     public const VAULT_TOKEN = 'vault-token';
+    public const VAULT_TRANSIT_KEY = 'vault-transit-key';
     public const VCN = 'vcn';
     public const VECTOR_STORE = 'vector-store';
     public const VECTORIZE_INDEX = 'vectorize-index';
@@ -1325,6 +1339,7 @@ final class ResourceTypeId
             self::ANTI_AFFINITY_GROUP,
             self::API,
             self::API_GATEWAY,
+            self::API_GATEWAY_DOMAIN,
             self::API_KEY,
             self::API_TOKEN,
             self::APM_APPLICATION,
@@ -1371,8 +1386,12 @@ final class ResourceTypeId
             self::AZURE_DNS_ZONE,
             self::AZURE_EVENT_HUB,
             self::AZURE_FIREWALL,
+            self::AZURE_FRONT_DOOR,
+            self::AZURE_FRONT_DOOR_DOMAIN,
+            self::AZURE_FRONT_DOOR_ENDPOINT,
             self::AZURE_FUNCTION_APP,
             self::AZURE_KEY_VAULT,
+            self::AZURE_KEY_VAULT_KEY,
             self::AZURE_LOAD_BALANCER,
             self::AZURE_LOG_ANALYTICS,
             self::AZURE_MANAGED_IDENTITY,
@@ -1434,6 +1453,7 @@ final class ResourceTypeId
             self::BUILD,
             self::BURN_ALERT,
             self::BYOK_CREDENTIAL,
+            self::CA_POOL,
             self::CACHE_RULE,
             self::CACHED_CONTENT,
             self::CAPELLA_ALLOWED_CIDR,
@@ -1458,6 +1478,7 @@ final class ResourceTypeId
             self::CEREBRAS_MODEL_VERSION,
             self::CERTIFICATE,
             self::CERTIFICATE_AUTHORITY,
+            self::CERTIFICATE_MANAGER_CERTIFICATE,
             self::CH_API_KEY,
             self::CH_BACKUP,
             self::CH_CLICKPIPE,
@@ -1677,6 +1698,7 @@ final class ResourceTypeId
             self::DYNO,
             self::EBS_VOLUME,
             self::EC2_INSTANCE,
+            self::EC2_KEY_PAIR,
             self::ECR_REPOSITORY,
             self::ECS_INSTANCE,
             self::ECS_SERVICE,
@@ -1782,6 +1804,7 @@ final class ResourceTypeId
             self::HYBRID_ENVIRONMENT,
             self::HYPERDRIVE,
             self::IAM_ROLE,
+            self::IAM_SERVER_CERTIFICATE,
             self::IAM_USER,
             self::IMAGE,
             self::INCIDENT,
@@ -1841,6 +1864,7 @@ final class ResourceTypeId
             self::JFROG_XRAY_WATCH,
             self::JOB,
             self::JWT_TEMPLATE,
+            self::K8S_CERTIFICATE,
             self::K8S_CLUSTER,
             self::K8S_CONFIGMAP,
             self::K8S_CRONJOB,
@@ -1908,6 +1932,7 @@ final class ResourceTypeId
             self::MARKER_SETTING,
             self::MEDIA_ASSET,
             self::MEMBER,
+            self::MEMBER_SSH_KEY,
             self::MEMCACHED_INSTANCE,
             self::MEMORYSTORE_MEMCACHED,
             self::MEMORYSTORE_REDIS,
@@ -2313,6 +2338,7 @@ final class ResourceTypeId
             self::SSH_KEY,
             self::SSH_TARGET,
             self::SSL_CERTIFICATE,
+            self::SSL_POLICY,
             self::SSM_PARAMETER,
             self::STACK,
             self::STACK_OUTPUT,
@@ -2382,6 +2408,7 @@ final class ResourceTypeId
             self::TRAINING_PROJECT,
             self::TRANSCRIPT,
             self::TRANSCRIPTION,
+            self::TRANSFER_SERVER,
             self::TRANSFORMATION,
             self::TRIGGER,
             self::TRUSTED_ORIGIN,
@@ -2435,6 +2462,7 @@ final class ResourceTypeId
             self::VAULT_PKI_ROLE,
             self::VAULT_POLICY,
             self::VAULT_TOKEN,
+            self::VAULT_TRANSIT_KEY,
             self::VCN,
             self::VECTOR_STORE,
             self::VECTORIZE_INDEX,

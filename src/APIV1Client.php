@@ -1,10 +1,10 @@
 <?php
 
 /*
- * infrawrench/sdk v1.137.0 | MIT | Copyright (c) 2026 Infrawrench Services, Inc.
+ * infrawrench/sdk v1.138.0 | MIT | Copyright (c) 2026 Infrawrench Services, Inc.
  * https://github.com/Infrawrench/Infrawrench
  *
- * Generated from the Infrawrench API OpenAPI 3.1 spec (API version 1.137.0).
+ * Generated from the Infrawrench API OpenAPI 3.1 spec (API version 1.138.0).
  *
  * DO NOT EDIT. Regenerate with:
  *   pnpm --filter @infrawrench/web generate:sdk
@@ -68,6 +68,7 @@ use Infrawrench\Sdk\Api\CostVisibilityNamespace;
 use Infrawrench\Sdk\Api\CostsNamespace;
 use Infrawrench\Sdk\Api\CredentialHygieneNamespace;
 use Infrawrench\Sdk\Api\CreditsNamespace;
+use Infrawrench\Sdk\Api\CryptoNamespace;
 use Infrawrench\Sdk\Api\CurrencyNamespace;
 use Infrawrench\Sdk\Api\CustomCostSourcesNamespace;
 use Infrawrench\Sdk\Api\CustomGraphsNamespace;
@@ -340,6 +341,9 @@ final class APIV1Client
 
     /** `$client->credits` */
     public readonly CreditsNamespace $credits;
+
+    /** `$client->crypto` */
+    public readonly CryptoNamespace $crypto;
 
     /** `$client->currency` */
     public readonly CurrencyNamespace $currency;
@@ -709,6 +713,7 @@ final class APIV1Client
         $this->costs = new CostsNamespace($this->transport);
         $this->credentialHygiene = new CredentialHygieneNamespace($this->transport);
         $this->credits = new CreditsNamespace($this->transport);
+        $this->crypto = new CryptoNamespace($this->transport);
         $this->currency = new CurrencyNamespace($this->transport);
         $this->customCostSources = new CustomCostSourcesNamespace($this->transport);
         $this->customGraphs = new CustomGraphsNamespace($this->transport);

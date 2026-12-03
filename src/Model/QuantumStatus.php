@@ -1,0 +1,54 @@
+<?php
+
+/*
+ * infrawrench/sdk v1.138.0 | MIT | Copyright (c) 2026 Infrawrench Services, Inc.
+ * https://github.com/Infrawrench/Infrawrench
+ *
+ * Generated from the Infrawrench API OpenAPI 3.1 spec (API version 1.138.0).
+ *
+ * DO NOT EDIT. Regenerate with:
+ *   pnpm --filter @infrawrench/web generate:sdk
+ *
+ * Internal routes are absent by construction: the generator consumes the same
+ * published spec that /openapi.json serves, which drops every operation
+ * marked x-internal.
+ */
+
+declare(strict_types=1);
+
+namespace Infrawrench\Sdk\Model;
+
+/**
+ * `vulnerable`: RSA, DSA, Diffie-Hellman and elliptic-curve algorithms. `hybrid`: a classical and
+ * a post-quantum algorithm together. `pq`: post-quantum only. `not-affected`: symmetric ciphers
+ * and hashes. `unknown`: the algorithm could not be read, which is never counted as safe.
+ *
+ * The values `QuantumStatus` accepts.
+ *
+ * Constants rather than an enum, deliberately: a value added by a newer API version has to
+ * deserialize, and `enum::from()` would raise instead.
+ */
+final class QuantumStatus
+{
+    public const VULNERABLE = 'vulnerable';
+    public const HYBRID = 'hybrid';
+    public const PQ = 'pq';
+    public const NOT_AFFECTED = 'not-affected';
+    public const UNKNOWN = 'unknown';
+
+    /**
+     * Every value, in the order the spec lists them.
+     *
+     * @return list<string>
+     */
+    public static function values(): array
+    {
+        return [
+            self::VULNERABLE,
+            self::HYBRID,
+            self::PQ,
+            self::NOT_AFFECTED,
+            self::UNKNOWN,
+        ];
+    }
+}
