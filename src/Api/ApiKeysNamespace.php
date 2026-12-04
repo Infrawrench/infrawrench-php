@@ -1,10 +1,10 @@
 <?php
 
 /*
- * infrawrench/sdk v1.138.0 | MIT | Copyright (c) 2026 Infrawrench Services, Inc.
+ * infrawrench/sdk v1.139.0 | MIT | Copyright (c) 2026 Infrawrench Services, Inc.
  * https://github.com/Infrawrench/Infrawrench
  *
- * Generated from the Infrawrench API OpenAPI 3.1 spec (API version 1.138.0).
+ * Generated from the Infrawrench API OpenAPI 3.1 spec (API version 1.139.0).
  *
  * DO NOT EDIT. Regenerate with:
  *   pnpm --filter @infrawrench/web generate:sdk
@@ -21,15 +21,24 @@ namespace Infrawrench\Sdk\Api;
 use Infrawrench\Sdk\Internal\ApiNamespace;
 use Infrawrench\Sdk\Internal\Coerce;
 use Infrawrench\Sdk\Internal\RequestSpec;
+use Infrawrench\Sdk\Internal\Transport;
 use Infrawrench\Sdk\Model\ApiKey;
 use Infrawrench\Sdk\Model\CreateApiKeyRequest;
 use Infrawrench\Sdk\Model\CreatedApiKey;
-use Infrawrench\Sdk\Model\Ok;
 use Infrawrench\Sdk\RequestOptions;
 
 /** `$client->apiKeys` */
 final class ApiKeysNamespace extends ApiNamespace
 {
+    /** `$client->apiKeys->revoke` */
+    public readonly ApiKeysRevokeNamespace $revoke;
+
+    public function __construct(Transport $transport)
+    {
+        parent::__construct($transport);
+        $this->revoke = new ApiKeysRevokeNamespace($this->transport);
+    }
+
     /**
      * Create an API key (plaintext returned once)
      *
@@ -83,31 +92,6 @@ final class ApiKeysNamespace extends ApiNamespace
         );
 
         return Coerce::mapList($data, static fn (mixed $item): ApiKey => ApiKey::fromArray(Coerce::toArray($item)));
-    }
-
-    /**
-     * Revoke an API key
-     *
-     * _Requires permission: `apikeys:write`._
-     *
-     * POST /api/org/{orgId}/api-keys/{id}/revoke
-     *
-     * @param string|null $orgId Organization id. Defaults to the `orgId` the client was constructed with.
-     * @throws \Infrawrench\Sdk\ApiException on any non-2xx response.
-     * @throws \Infrawrench\Sdk\MissingParameterException if a path parameter has no value.
-     */
-    public function revoke(string $id, ?string $orgId = null, ?RequestOptions $options = null): Ok
-    {
-        $data = $this->transport->request(
-            new RequestSpec(
-                method: 'POST',
-                path: '/api/org/{orgId}/api-keys/{id}/revoke',
-                pathParams: ['orgId' => $orgId, 'id' => $id],
-            ),
-            $options,
-        );
-
-        return Ok::fromArray(Coerce::toArray($data));
     }
 
     /**
