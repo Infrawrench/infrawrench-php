@@ -1,10 +1,10 @@
 <?php
 
 /*
- * infrawrench/sdk v1.139.0 | MIT | Copyright (c) 2026 Infrawrench Services, Inc.
+ * infrawrench/sdk v1.140.0 | MIT | Copyright (c) 2026 Infrawrench Services, Inc.
  * https://github.com/Infrawrench/Infrawrench
  *
- * Generated from the Infrawrench API OpenAPI 3.1 spec (API version 1.139.0).
+ * Generated from the Infrawrench API OpenAPI 3.1 spec (API version 1.140.0).
  *
  * DO NOT EDIT. Regenerate with:
  *   pnpm --filter @infrawrench/web generate:sdk
@@ -89,6 +89,7 @@ use Infrawrench\Sdk\Api\GitNamespace;
 use Infrawrench\Sdk\Api\GithubIssuesNamespace;
 use Infrawrench\Sdk\Api\GithubNamespace;
 use Infrawrench\Sdk\Api\HeartbeatsNamespace;
+use Infrawrench\Sdk\Api\HostingNamespace;
 use Infrawrench\Sdk\Api\IacNamespace;
 use Infrawrench\Sdk\Api\IdleFindingsNamespace;
 use Infrawrench\Sdk\Api\IncidentsNamespace;
@@ -404,6 +405,9 @@ final class APIV1Client
 
     /** `$client->heartbeats` */
     public readonly HeartbeatsNamespace $heartbeats;
+
+    /** `$client->hosting` */
+    public readonly HostingNamespace $hosting;
 
     /** `$client->iac` */
     public readonly IacNamespace $iac;
@@ -734,6 +738,7 @@ final class APIV1Client
         $this->github = new GithubNamespace($this->transport);
         $this->githubIssues = new GithubIssuesNamespace($this->transport);
         $this->heartbeats = new HeartbeatsNamespace($this->transport);
+        $this->hosting = new HostingNamespace($this->transport);
         $this->iac = new IacNamespace($this->transport);
         $this->idleFindings = new IdleFindingsNamespace($this->transport);
         $this->incidents = new IncidentsNamespace($this->transport);
